@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Karan Kumar Mandal — computer teacher, BBS student, video creator and app maker from Aarnama-4, Siraha, Nepal." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5f4a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EKM%3C/text%3E%3C/svg%3E" />
+<title>Karan Kumar Mandal — Teacher, Student, Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f7f2;
+    --surface:#ffffff;
+    --surface-2:#eaf2ea;
+    --ink:#16241c;
+    --muted:#4c5f53;
+    --line:#d8e4d8;
+    --green:#0e5f4a;
+    --green-deep:#083f30;
+    --amber:#e8a020;
+    --amber-ink:#7a5200;
+    --chip:#e3efe2;
+    --shadow:0 10px 30px rgba(14,60,44,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c1712;
+      --surface:#13221a;
+      --surface-2:#182b20;
+      --ink:#e9f2ea;
+      --muted:#a7bcae;
+      --line:#24402f;
+      --green:#2fae86;
+      --green-deep:#0a2e22;
+      --amber:#f2b33d;
+      --amber-ink:#f2c66d;
+      --chip:#1b3325;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0;
+    font-family:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--green-deep) 0%,var(--green) 78%);
+    color:#f2f8f2;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero .fields{position:absolute;inset:auto 0 0 0;width:100%;height:150px;opacity:.35;pointer-events:none}
+  .hero-inner{position:relative;padding-top:52px;padding-bottom:64px}
+  .monogram{
+    width:76px;height:76px;border-radius:22px;
+    background:rgba(255,255,255,.12);
+    border:1.5px solid rgba(255,255,255,.35);
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;font-weight:800;letter-spacing:.5px;
+    margin-bottom:22px;
+  }
+  .hero h1{margin:0;font-size:clamp(34px,7vw,56px);line-height:1.08;font-weight:800;letter-spacing:-.5px}
+  .hero .nepali{font-family:"Noto Sans Devanagari",sans-serif;font-size:clamp(17px,3.5vw,21px);font-weight:600;color:#cde8d4;margin-top:8px}
+  .hero .tagline{margin:16px 0 0;font-size:clamp(16px,3.6vw,19px);color:#e2f0e4;max-width:34em}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .hero-chip{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);
+    color:#f2f8f2;border-radius:999px;padding:8px 15px;
+    font-size:14.5px;font-weight:600;min-height:38px;
+  }
+  .hero-chip svg{flex:none}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:10;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .nav .wrap::-webkit-scrollbar{display:none}
+  .nav a{
+    flex:none;color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;
+    padding:9px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .nav a:hover,.nav a:focus-visible{background:var(--chip);color:var(--ink)}
+
+  /* ---------- Sections ---------- */
+  section{padding:44px 0 8px}
+  section h2{margin:0 0 6px;font-size:clamp(24px,5vw,31px);font-weight:800;letter-spacing:-.3px}
+  section .lede{margin:0 0 22px;color:var(--muted);max-width:38em}
+  .about p{margin:0 0 14px;font-size:17px;max-width:40em}
+  .about p:last-child{margin-bottom:0}
+
+  .cards{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:640px){ .cards{grid-template-columns:1fr 1fr} .cards.three{grid-template-columns:1fr 1fr 1fr} }
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:22px;box-shadow:var(--shadow);
+  }
+  .card .icon{
+    width:46px;height:46px;border-radius:14px;background:var(--surface-2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--green);
+  }
+  .card h3{margin:0 0 6px;font-size:18.5px;font-weight:700}
+  .card p{margin:0;color:var(--muted);font-size:15.5px}
+  .card .where{margin-top:10px;font-size:14px;font-weight:600;color:var(--amber-ink)}
+
+  .skill-list{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .skill-list li{
+    background:var(--chip);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-weight:600;font-size:15px;min-height:40px;
+    display:inline-flex;align-items:center;
+  }
+
+  .app-card{display:flex;flex-direction:column}
+  .app-card .badge{
+    align-self:flex-start;font-size:12.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    color:var(--amber-ink);background:color-mix(in srgb,var(--amber) 18%,transparent);
+    border-radius:999px;padding:4px 11px;margin-bottom:12px;
+  }
+  .app-card a.more{
+    margin-top:auto;padding-top:16px;color:var(--green);font-weight:700;text-decoration:none;
+    display:inline-flex;align-items:center;gap:6px;min-height:40px;
+  }
+  .app-card a.more:hover{text-decoration:underline}
+
+  .now{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:8px 22px;box-shadow:var(--shadow);
+  }
+  .now-row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .now-row:last-child{border-bottom:none}
+  .now-row .dot{flex:none;width:11px;height:11px;border-radius:50%;background:var(--amber);margin-top:8px}
+  .now-row h3{margin:0;font-size:17px;font-weight:700}
+  .now-row p{margin:2px 0 0;color:var(--muted);font-size:15.5px}
+
+  .socials{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:640px){ .socials{grid-template-columns:1fr 1fr} }
+  .social{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:16px 18px;cursor:pointer;font:inherit;color:var(--ink);min-height:64px;
+    box-shadow:var(--shadow);
+  }
+  .social:hover{border-color:var(--green)}
+  .social .icon{flex:none;width:42px;height:42px;border-radius:12px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;color:var(--green)}
+  .social .platform{display:block;font-size:13px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+  .social .handle{display:block;font-size:17px;font-weight:700}
+  .social .copy{margin-left:auto;flex:none;font-size:13px;font-weight:600;color:var(--muted)}
+  .social.copied .copy{color:var(--green)}
+
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:15px}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}
+  footer a{color:var(--green);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;min-height:40px}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="fields" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,160 L0,110 Q200,60 420,95 T840,80 T1200,100 L1200,160 Z" fill="#ffffff" opacity=".14"/>
+    <path d="M0,160 L0,135 Q260,95 520,120 T1040,112 T1200,128 L1200,160 Z" fill="#ffffff" opacity=".18"/>
+    <path d="M0,160 L0,150 Q300,128 600,142 T1200,146 L1200,160 Z" fill="#ffffff" opacity=".22"/>
+  </svg>
+  <div class="wrap hero-inner">
+    <div class="monogram" aria-hidden="true">KM</div>
+    <h1>Karan Kumar Mandal</h1>
+    <div class="nepali" lang="ne">करण कुमार मण्डल</div>
+    <p class="tagline">Computer teacher, BBS student, video creator and app maker from the green fields of Siraha, Nepal.</p>
+    <div class="hero-chips">
+      <span class="hero-chip">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Aarnama-4, Siraha, Nepal
+      </span>
+      <span class="hero-chip">Computer Teacher</span>
+      <span class="hero-chip">BBS 3rd Year</span>
+      <span class="hero-chip">@mandalbro0</span>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Page sections">
+  <div class="wrap">
+    <a href="#about">About</a>
+    <a href="#work">What I Do</a>
+    <a href="#skills">Skills</a>
+    <a href="#apps">Apps</a>
+    <a href="#now">Right Now</a>
+    <a href="#find">Find Me</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section id="about" class="about">
+    <h2>About me</h2>
+    <p class="lede">Namaste! I am Karan, from Aarnama-4 in Siraha district, Nepal.</p>
+    <p>I teach computer at Shikshadeep English Boarding School in Hakpara-22, Siraha, and I am studying in the third year of my BBS degree at the same time. Teaching by day and studying alongside it keeps me busy — and I like it that way.</p>
+    <p>Outside the classroom I make videos for TikTok, Facebook and YouTube, build small Android apps, and keep learning new digital skills. In December 2026 I completed training in AI &amp; digital productivity. Right now I am also preparing for the Nayab Subba (Loksewa) exam, working toward a government job.</p>
+  </section>
+
+  <section id="work">
+    <h2>What I do</h2>
+    <p class="lede">Three things fill most of my week.</p>
+    <div class="cards three">
+      <article class="card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Teaching computer</h3>
+        <p>I teach computer to school students, helping them get comfortable with technology from a young age.</p>
+        <p class="where">Shikshadeep English Boarding School, Hakpara-22, Siraha</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
+        </div>
+        <h3>Making videos</h3>
+        <p>I create and edit videos for TikTok, Facebook and YouTube.</p>
+        <p class="where">@mandalbro0</p>
+      </article>
+      <article class="card">
+        <div class="icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+        </div>
+        <h3>Building apps</h3>
+        <p>I build small Android apps — from a fun Love Calculator to a Loksewa GK quiz for exam practice.</p>
+        <p class="where">Love Calculator · Loksewa GK Quiz</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <p class="lede">What I work with every day.</p>
+    <ul class="skill-list">
+      <li>Computer teaching</li>
+      <li>Design</li>
+      <li>English typing</li>
+      <li>Nepali typing</li>
+      <li>Video creation &amp; editing</li>
+      <li>Android app making</li>
+      <li>AI &amp; digital productivity</li>
+    </ul>
+  </section>
+
+  <section id="apps">
+    <h2>My apps</h2>
+    <p class="lede">Small apps I have built so far.</p>
+    <div class="cards">
+      <article class="card app-card">
+        <span class="badge">Android app</span>
+        <h3>Love Calculator</h3>
+        <p>A fun little app that calculates the love percentage between two names. Made for smiles.</p>
+        <a class="more" href="https://github.com/mandalbro/Love-calculator-app" target="_blank" rel="noopener">See the code on GitHub
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </article>
+      <article class="card app-card">
+        <span class="badge">Android app</span>
+        <h3>Loksewa GK Quiz</h3>
+        <p>A general-knowledge quiz app for Loksewa exam practice.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="now">
+    <h2>Right now</h2>
+    <p class="lede">What I am focused on these days.</p>
+    <div class="now">
+      <div class="now-row">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h3>BBS 3rd year</h3>
+          <p>Studying for my Bachelor of Business Studies degree.</p>
+        </div>
+      </div>
+      <div class="now-row">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h3>Nayab Subba preparation</h3>
+          <p>Preparing for the Nayab Subba (Loksewa) exam, one step at a time.</p>
+        </div>
+      </div>
+      <div class="now-row">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <h3>AI &amp; digital productivity</h3>
+          <p>Completed AI &amp; digital productivity training in December 2026, and putting it to work in teaching and videos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="find">
+    <h2>Find me online</h2>
+    <p class="lede">Tap any card to copy my username, then search for it in the app.</p>
+    <div class="socials">
+      <button type="button" class="social" data-copy="@mandalbro0">
+        <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></span>
+        <span><span class="platform">TikTok</span><span class="handle">@mandalbro0</span></span>
+        <span class="copy">Copy</span>
+      </button>
+      <button type="button" class="social" data-copy="@mandalbro0">
+        <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span>
+        <span><span class="platform">YouTube</span><span class="handle">@mandalbro0</span></span>
+        <span class="copy">Copy</span>
+      </button>
+      <button type="button" class="social" data-copy="@mandalbro0">
+        <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></span>
+        <span><span class="platform">Facebook</span><span class="handle">@mandalbro0</span></span>
+        <span class="copy">Copy</span>
+      </button>
+      <button type="button" class="social" data-copy="@karan_mandal11">
+        <span class="icon"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span>
+        <span><span class="platform">Instagram</span><span class="handle">@karan_mandal11</span></span>
+        <span class="copy">Copy</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Karan Kumar Mandal · Aarnama-4, Siraha, Nepal</span>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  document.querySelectorAll('.social').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var label = btn.querySelector('.copy');
+      function done() {
+        btn.classList.add('copied');
+        label.textContent = 'Copied ✓';
+        setTimeout(function () {
+          btn.classList.remove('copied');
+          label.textContent = 'Copy';
+        }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { label.textContent = text; }
+        document.body.removeChild(ta);
+      }
+    });
+  });
+</script>
+</body>
+</html>
